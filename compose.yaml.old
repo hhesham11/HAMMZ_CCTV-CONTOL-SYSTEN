@@ -1,0 +1,51 @@
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: campus_ai
+      MYSQL_USER: "${CAMPUS_DB_USER:-campus}"
+      MYSQL_PASSWORD: "${CAMPUS_DB_PASSWORD:?Set CAMPUS_DB_PASSWORD in .env}"
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_PASSWORD\" mysql --protocol=TCP -h 127.0.0.1 -u \"$$MYSQL_USER\" -D \"$$MYSQL_DATABASE\" -e 'SELECT 1'"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+
+  backend:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      CAMPUS_DB_HOST: "${CAMPUS_DOCKER_DB_HOST:-db}"
+      CAMPUS_DB_PORT: "${CAMPUS_DB_PORT:-3306}"
+      CAMPUS_DB_NAME: campus_ai
+      CAMPUS_DB_USER: "${CAMPUS_DB_USER:-campus}"
+      CAMPUS_DB_PASSWORD: "${CAMPUS_DB_PASSWORD:?Set CAMPUS_DB_PASSWORD in .env}"
+      CAMPUS_ADMIN_PASSWORD: "${CAMPUS_ADMIN_PASSWORD:-}"
+      YOLO_CONFIG_DIR: /app/storage/ultralytics
+    ports:
+      - "127.0.0.1:8001:8001"
+    volumes:
+      - ./datasets:/app/datasets:ro
+      - ./weights:/app/weights:ro
+      - ./storage:/app/storage
+      - ./outputs:/app/outputs
+      - ./uploads:/app/uploads
+      - type: bind
+        source: "${CAMPUS_DEEPFACE_WEIGHTS:-${HOME}/.deepface/weights}"
+        target: /opt/models/.deepface/weights
+        read_only: true
+        bind:
+          create_host_path: false
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:5175:80"
+
+volumes:
+  mysql_data:

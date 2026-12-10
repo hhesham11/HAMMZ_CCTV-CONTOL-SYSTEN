@@ -1,0 +1,59 @@
+from unittest.mock import Mock
+
+import numpy as np
+import pytest
+
+from server.services.student_verification.service import StudentService
+
+
+@pytest.mark.parametrize(('matches', 'status'), [(True, 'MATCHED'), (False, 'NOT_MATCHED')])
+def test_comparison_requires_authorization_and_one_subject(tmp_path, matches, status):
+    reference = tmp_path / 'reference.jpg'
+    reference.touch()
+    repository = Mock()
+    repository.find_student.return_value = {
+        'student_id': '123', 'student_name': 'Example Student', 'image_path': str(reference),
+    }
+    frame = np.zeros((48, 48, 3), dtype=np.uint8)
+    face = {'bbox': [10, 10, 20, 20], 'crop': frame[:10, :10]}
+    detector = Mock()
+    detector.locate.return_value = [face]
+    verifier = Mock()
+    verifier.matches.return_value = matches
+    service = StudentService(repository, detector, verifier)
+    service.recording = 'recording'
+    service.model = Mock()
+    service.model.detect.return_value = {'persons': [{'bbox': [0, 0, 40, 40]}]}
+    service.publish_camera = Mock()
+
+    def sample(session_id=None):
+        return service.record_detection(frame.copy(), 'recording', 'admin', session_id)
+
+    assert sample()['verification_status'] == 'UNVERIFIED'
+    session = service.start_verification('recording', 'admin', '123')['session_id']
+    assert sample('invalid')['verification_status'] == 'SESSION_ENDED'
+    detector.locate.return_value = [face, face]
+    assert sample(session)['verification_status'] == 'WAITING'
+    verifier.matches.assert_not_called()
+    detector.locate.return_value = [face]
+    result = sample(session)
+    assert result['verification_status'] == status
+    assert ('student_name' in result) == matches
+    assert result['student_id'] == '123'
+    assert result['faces'] == [{'bbox': face['bbox']}]
+    repository.detection.assert_called_with('recording', 'admin', result)
+    shared_jpeg, recording = service.publish_camera.call_args.args
+    assert isinstance(shared_jpeg, bytes)
+    assert recording == 'recording'
+    assert sample(session)['verification_status'] == 'SESSION_ENDED'
+    verifier.matches.assert_called_once()
+
+
+def test_unregistered_id_is_logged_without_a_session():
+    repository = Mock()
+    repository.find_student.return_value = None
+    service = StudentService(repository)
+    result = service.start_verification('recording', 'admin', 'unknown')
+    assert result['verification_status'] == 'UNREGISTERED'
+    assert 'session_id' not in result
+    repository.detection.assert_called_once_with('recording', 'admin', result)

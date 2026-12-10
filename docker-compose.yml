@@ -1,0 +1,74 @@
+# Campus AI — three containers: frontend (React/nginx), backend (FastAPI + all services), db (MySQL).
+# Start:  docker compose up --build      Stop:  docker compose down   (never add -v: that deletes the database volume)
+# Settings and passwords come from .env (copy .env.example to .env first).
+name: campus-ai
+
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+      MYSQL_DATABASE: ${CAMPUS_DB_NAME:-campus_ai}
+      MYSQL_USER: ${CAMPUS_DB_USER:-campus}
+      MYSQL_PASSWORD: ${CAMPUS_DB_PASSWORD:?Set CAMPUS_DB_PASSWORD in .env}
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    volumes:
+      - mysql-data:/var/lib/mysql                          # database survives restarts and `down`
+      - ./docker/mysql-init:/docker-entrypoint-initdb.d:ro  # your backup .sql is imported on the FIRST start only
+    ports:
+      - "3307:3306"   # internal port stays 3306; 3307 on the Mac so it doesn't clash with your local MySQL (Workbench: 127.0.0.1:3307)
+    healthcheck:
+      # TCP ping: only succeeds once the real server is up (not the temporary one used while importing the backup).
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 120s
+
+  backend:
+    build: .
+    restart: unless-stopped
+    environment:
+      CAMPUS_DB_HOST: db
+      CAMPUS_DB_PORT: "3306"
+      CAMPUS_DB_USER: ${CAMPUS_DB_USER:-campus}
+      CAMPUS_DB_PASSWORD: ${CAMPUS_DB_PASSWORD:?Set CAMPUS_DB_PASSWORD in .env}
+      CAMPUS_DB_NAME: ${CAMPUS_DB_NAME:-campus_ai}
+      CAMPUS_ADMIN_PASSWORD: ${CAMPUS_ADMIN_PASSWORD:-}   # only used if the users table is empty
+      CAMPUS_CORS_ORIGINS: http://localhost:5175,http://127.0.0.1:5175
+      CAMPUS_ARCFACE_THRESHOLD: ${CAMPUS_ARCFACE_THRESHOLD:-}
+      DEEPFACE_HOME: /models
+    volumes:
+      - ./datasets:/app/datasets             # students.csv + reference photos (+ incident dataset)
+      - ./weights:/app/weights               # yolov8n.pt, x3d_fight.pt (+ .json)
+      - ./outputs:/app/outputs
+      - ./uploads:/app/uploads
+      - ./storage:/app/storage
+      - ${HOME}/.deepface:/models/.deepface  # existing RetinaFace + ArcFace weights, reused (not downloaded again)
+    ports:
+      - "8001:8001"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 120s
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://127.0.0.1:8001
+    restart: unless-stopped
+    ports:
+      - "5175:5175"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  mysql-data:

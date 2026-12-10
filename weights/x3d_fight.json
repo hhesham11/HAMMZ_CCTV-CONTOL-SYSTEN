@@ -1,0 +1,287 @@
+{
+  "model": "X3D-XS (pytorchvideo, Kinetics-400 pretrained) fine-tuned for normal vs violent",
+  "created_at": "2026-12-10T03:17:54.972102+00:00",
+  "device": "mps",
+  "input": {
+    "frames": 4,
+    "spacing_seconds": 0.4,
+    "size": [
+      160,
+      160
+    ]
+  },
+  "class_order": [
+    "normal",
+    "violent"
+  ],
+  "epochs": 5,
+  "best_epoch": 5,
+  "batch_size": 4,
+  "learning_rate": 0.0001,
+  "seed": 42,
+  "limit_per_class": null,
+  "split_counts": {
+    "train": {
+      "normal": 695,
+      "violent": 694
+    },
+    "validation": {
+      "normal": 148,
+      "violent": 148
+    },
+    "test": {
+      "normal": 150,
+      "violent": 150
+    }
+  },
+  "validation_history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.34083079367651253,
+      "validation": {
+        "samples": 296,
+        "accuracy": 0.9662162162162162,
+        "macro_f1": 0.9662100456621003,
+        "per_class": {
+          "normal": {
+            "precision": 0.9791666666666666,
+            "recall": 0.9527027027027027,
+            "f1": 0.9657534246575342,
+            "support": 148
+          },
+          "violent": {
+            "precision": 0.9539473684210527,
+            "recall": 0.9797297297297297,
+            "f1": 0.9666666666666666,
+            "support": 148
+          }
+        },
+        "confusion_matrix": [
+          [
+            141,
+            7
+          ],
+          [
+            3,
+            145
+          ]
+        ],
+        "confusion_matrix_layout": "rows = actual, columns = predicted",
+        "class_order": [
+          "normal",
+          "violent"
+        ],
+        "precision_violent": 0.9539473684210527,
+        "recall_violent": 0.9797297297297297,
+        "f1_violent": 0.9666666666666666
+      },
+      "seconds": 1524.0
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.17862900881091368,
+      "validation": {
+        "samples": 296,
+        "accuracy": 0.9662162162162162,
+        "macro_f1": 0.9662162162162162,
+        "per_class": {
+          "normal": {
+            "precision": 0.9662162162162162,
+            "recall": 0.9662162162162162,
+            "f1": 0.9662162162162162,
+            "support": 148
+          },
+          "violent": {
+            "precision": 0.9662162162162162,
+            "recall": 0.9662162162162162,
+            "f1": 0.9662162162162162,
+            "support": 148
+          }
+        },
+        "confusion_matrix": [
+          [
+            143,
+            5
+          ],
+          [
+            5,
+            143
+          ]
+        ],
+        "confusion_matrix_layout": "rows = actual, columns = predicted",
+        "class_order": [
+          "normal",
+          "violent"
+        ],
+        "precision_violent": 0.9662162162162162,
+        "recall_violent": 0.9662162162162162,
+        "f1_violent": 0.9662162162162162
+      },
+      "seconds": 1496.5
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.09090901303473704,
+      "validation": {
+        "samples": 296,
+        "accuracy": 0.9797297297297297,
+        "macro_f1": 0.9797260273972603,
+        "per_class": {
+          "normal": {
+            "precision": 0.9930555555555556,
+            "recall": 0.9662162162162162,
+            "f1": 0.9794520547945206,
+            "support": 148
+          },
+          "violent": {
+            "precision": 0.9671052631578947,
+            "recall": 0.9932432432432432,
+            "f1": 0.98,
+            "support": 148
+          }
+        },
+        "confusion_matrix": [
+          [
+            143,
+            5
+          ],
+          [
+            1,
+            147
+          ]
+        ],
+        "confusion_matrix_layout": "rows = actual, columns = predicted",
+        "class_order": [
+          "normal",
+          "violent"
+        ],
+        "precision_violent": 0.9671052631578947,
+        "recall_violent": 0.9932432432432432,
+        "f1_violent": 0.98
+      },
+      "seconds": 1495.4
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.0897648027622517,
+      "validation": {
+        "samples": 296,
+        "accuracy": 0.9797297297297297,
+        "macro_f1": 0.979721397579356,
+        "per_class": {
+          "normal": {
+            "precision": 0.961038961038961,
+            "recall": 1.0,
+            "f1": 0.9801324503311257,
+            "support": 148
+          },
+          "violent": {
+            "precision": 1.0,
+            "recall": 0.9594594594594594,
+            "f1": 0.9793103448275862,
+            "support": 148
+          }
+        },
+        "confusion_matrix": [
+          [
+            148,
+            0
+          ],
+          [
+            6,
+            142
+          ]
+        ],
+        "confusion_matrix_layout": "rows = actual, columns = predicted",
+        "class_order": [
+          "normal",
+          "violent"
+        ],
+        "precision_violent": 1.0,
+        "recall_violent": 0.9594594594594594,
+        "f1_violent": 0.9793103448275862
+      },
+      "seconds": 1496.2
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.08717944079440691,
+      "validation": {
+        "samples": 296,
+        "accuracy": 0.9898648648648649,
+        "macro_f1": 0.9898638236670585,
+        "per_class": {
+          "normal": {
+            "precision": 1.0,
+            "recall": 0.9797297297297297,
+            "f1": 0.9897610921501706,
+            "support": 148
+          },
+          "violent": {
+            "precision": 0.9801324503311258,
+            "recall": 1.0,
+            "f1": 0.9899665551839464,
+            "support": 148
+          }
+        },
+        "confusion_matrix": [
+          [
+            145,
+            3
+          ],
+          [
+            0,
+            148
+          ]
+        ],
+        "confusion_matrix_layout": "rows = actual, columns = predicted",
+        "class_order": [
+          "normal",
+          "violent"
+        ],
+        "precision_violent": 0.9801324503311258,
+        "recall_violent": 1.0,
+        "f1_violent": 0.9899665551839464
+      },
+      "seconds": 1496.7
+    }
+  ],
+  "test_metrics": {
+    "samples": 300,
+    "accuracy": 0.9666666666666667,
+    "macro_f1": 0.9666607396870555,
+    "per_class": {
+      "normal": {
+        "precision": 0.9545454545454546,
+        "recall": 0.98,
+        "f1": 0.9671052631578947,
+        "support": 150
+      },
+      "violent": {
+        "precision": 0.9794520547945206,
+        "recall": 0.9533333333333334,
+        "f1": 0.9662162162162162,
+        "support": 150
+      }
+    },
+    "confusion_matrix": [
+      [
+        147,
+        3
+      ],
+      [
+        7,
+        143
+      ]
+    ],
+    "confusion_matrix_layout": "rows = actual, columns = predicted",
+    "class_order": [
+      "normal",
+      "violent"
+    ],
+    "precision_violent": 0.9794520547945206,
+    "recall_violent": 0.9533333333333334,
+    "f1_violent": 0.9662162162162162,
+    "split": "test"
+  }
+}
