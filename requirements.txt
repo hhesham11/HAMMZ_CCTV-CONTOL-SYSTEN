@@ -1,0 +1,17 @@
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+python-multipart>=0.0.18
+requests>=2.32,<3
+opencv-python>=4.9,<5
+ultralytics>=8.3,<9
+lap>=0.5.12
+numpy<2
+pytest>=8,<9
+argon2-cffi>=23,<26
+httpx>=0.27,<1
+mysql-connector-python>=9,<10
+# Student verification: RetinaFace detection + ArcFace embeddings through DeepFace (TensorFlow backend).
+# Reuses ~/.deepface/weights/retinaface.h5 and arcface_weights.h5. TensorFlow 2.16+ is needed for Python 3.12.
+deepface>=0.0.93,<0.1
+tensorflow>=2.16,<2.19
+tf-keras>=2.16,<2.19

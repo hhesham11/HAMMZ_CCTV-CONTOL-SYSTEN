@@ -1,0 +1,17 @@
+
+# Keep the backend image small and free of personal data: these are mounted as volumes instead.
+.venv/
+.git/
+.env
+**/__pycache__/
+.pytest_cache/
+frontend/
+datasets/
+weights/
+outputs/
+uploads/
+storage/
+docker/
+*.sql
+*.pt
+*.h5

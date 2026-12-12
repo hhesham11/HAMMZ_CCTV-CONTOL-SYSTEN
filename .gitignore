@@ -1,0 +1,102 @@
+
+# Campus Sentinel AI
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.p12
+secrets/
+credentials.json
+secrets.json
+
+# Operating system files
+.DS_Store
+__MACOSX/
+Thumbs.db
+Desktop.ini
+
+# Editor settings
+.vscode/
+.idea/
+
+# Archives and obsolete files
+Archive/
+Archive.zip
+*.old
+*.bak
+*.tmp
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Frontend
+node_modules/
+dist/
+build/
+.vite/
+
+# Generated outputs
+/outputs/*
+!/outputs/.gitkeep
+
+# Runtime data
+/uploads/*
+!/uploads/.gitkeep
+/storage/*
+!/storage/.gitkeep
+
+# AI model weights
+*.pt
+*.pth
+*.onnx
+*.ckpt
+*.safetensors
+
+# Datasets and training artifacts
+datasets/
+dataset/
+data/
+runs/
+checkpoints/
+wandb/
+
+# Videos
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+
+# Private student information
+student_data/
+student_photos/
+student_images/
+face_embeddings/
+face_encodings/
+biometrics/
+rosters/
+
+# Database backups
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.sql.gz
+mysql_data/
+backups/
+
+# Logs
+*.log
+logs/

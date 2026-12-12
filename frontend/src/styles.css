@@ -1,0 +1,100 @@
+/* Campus AI styles. Colours are variables so light and dark mode share every rule.
+   The theme is chosen in theme.js by setting <html data-theme="light|dark">. */
+
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3f6fa; --surface: #ffffff; --surface-2: #f6f8fb; --text: #1c3046; --muted: #536579; --muted-2: #64748b;
+  --border: #dce4ec; --border-strong: #cbd6e2; --primary: #176b74; --on-primary: #ffffff; --primary-soft: #e4f3f2;
+  --focus: #71c7ca; --tag-bg: #e5eeff; --tag-text: #315782;
+  --error-bg: #fff0ef; --error-text: #a32828; --notice-bg: #fff7e6; --notice-text: #7a4b00;
+  --verified: #15803d; --not-matched: #c62828; --unverified: #5f6b7a; --person: #1e6fb0;
+  --login-from: #e5f3f1; --login-to: #f4f7fc; --shadow: #24364c10;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1720; --surface: #17212b; --surface-2: #1d2935; --text: #e3eaf2; --muted: #a7b6c6; --muted-2: #93a3b5;
+  --border: #2a3846; --border-strong: #3a4a5a; --primary: #2b9aa3; --on-primary: #ffffff; --primary-soft: #183a3e;
+  --focus: #5fc4c8; --tag-bg: #1d2d45; --tag-text: #a9c4ec;
+  --error-bg: #3b1614; --error-text: #ffb4ab; --notice-bg: #3a2c10; --notice-text: #ffd48a;
+  --verified: #4ade80; --not-matched: #f87171; --unverified: #a3aebb; --person: #60a5fa;
+  --login-from: #10262a; --login-to: #0f1720; --shadow: #00000040;
+}
+
+:root { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 15px; color: var(--text); background: var(--bg); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); }
+button, input, select { font: inherit; }
+button { background: var(--primary); color: var(--on-primary); border: 1px solid var(--primary); border-radius: 8px; padding: 10px 16px; cursor: pointer; font-weight: 600; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button.secondary { background: var(--surface); color: var(--primary); border: 1px solid var(--border-strong); }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+input, select { padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface); color: var(--text); max-width: 100%; }
+label { display: grid; gap: 6px; font-weight: 600; }
+form { display: grid; gap: 15px; max-width: 550px; }
+form button { justify-self: start; }
+h1 { font-size: 30px; letter-spacing: -.8px; margin: 10px 0; }
+h2 { font-size: 19px; margin: 0 0 10px; }
+p { line-height: 1.55; color: var(--muted); }
+small, .muted { color: var(--muted-2); }
+code { overflow-wrap: anywhere; }
+
+/* Layout */
+.layout { display: grid; grid-template-columns: 245px minmax(0, 1fr); min-height: 100vh; }
+aside { background: var(--surface); border-right: 1px solid var(--border); padding: 26px 17px; display: flex; flex-direction: column; gap: 8px; position: sticky; top: 0; height: 100vh; }
+.brand { font-weight: 800; color: var(--primary); font-size: 23px; display: flex; align-items: center; gap: 10px; letter-spacing: -1px; }
+.brand span { font-size: 17px; color: var(--text); letter-spacing: -.4px; }
+.eyebrow { font-size: 11px; letter-spacing: 1.5px; font-weight: 750; color: var(--muted); }
+.nav { text-align: left; background: transparent; color: var(--muted); border: 0; padding: 12px; }
+.nav.selected { background: var(--primary-soft); color: var(--primary); }
+.account { margin-top: auto; border-top: 1px solid var(--border); padding-top: 18px; display: grid; gap: 8px; }
+.workspace { padding: 0 34px 40px; max-width: 1250px; width: 100%; margin: 0 auto; align-self: start; }
+header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding: 24px 0; margin-bottom: 28px; color: var(--muted); font-size: 13px; }
+.tag { background: var(--tag-bg); color: var(--tag-text); padding: 6px 10px; border-radius: 20px; }
+
+/* Panels and tables */
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin: 18px 0; box-shadow: 0 2px 6px var(--shadow); overflow-x: auto; }
+.metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.metrics .panel { margin: 10px 0; }
+.metrics h2 { font-size: 22px; margin-top: 12px; }
+table { width: 100%; border-collapse: collapse; text-align: left; margin-top: 20px; font-size: 13px; }
+th, td { padding: 12px 8px; border-bottom: 1px solid var(--border); overflow-wrap: break-word; }  /* never split a word in the middle */
+th { color: var(--muted); background: var(--surface-2); }
+.table-wrap { overflow: auto; }
+.actions { display: flex; gap: 10px; margin-top: 16px; }
+
+/* Collapsible panels (arrow to minimise / maximise a table) */
+.collapse-head { margin: 0; }
+.collapse-toggle { display: flex; align-items: center; gap: 10px; width: 100%; background: transparent; border: 0; padding: 0; color: var(--text); font-size: 19px; font-weight: 700; text-align: left; }
+.collapse-toggle .arrow { width: 1em; color: var(--primary); }
+.collapse-summary { margin-left: auto; font-size: 13px; font-weight: 600; color: var(--muted); }
+.collapse-head + div:not([hidden]) { margin-top: 10px; }
+
+/* Messages */
+.error { color: var(--error-text); background: var(--error-bg); border-radius: 6px; padding: 10px; overflow-wrap: anywhere; }
+.notice { color: var(--notice-text); background: var(--notice-bg); border-radius: 6px; padding: 10px; }
+.legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; font-weight: 600; }
+.status-verified { color: var(--verified); }
+.status-not-matched { color: var(--not-matched); }
+.status-unverified { color: var(--unverified); }
+.status-person { color: var(--person); }
+.alert-card { box-shadow: none; }
+.alert-popup { position: fixed; right: 24px; top: 24px; z-index: 1000; max-width: 360px; background: #b91c1c; color: white; padding: 20px; border-radius: 10px; box-shadow: 0 8px 30px #0005; }
+.alert-popup p { color: white; }
+.theme-toggle { font-weight: 600; }
+
+/* Login */
+.login { min-height: 100vh; display: grid; place-items: center; padding: 20px; background: linear-gradient(130deg, var(--login-from), var(--login-to) 55%); }
+.login-panel { width: min(440px, 100%); padding: 38px; }
+.login-panel form button { width: 100%; }
+.login-panel small { display: block; margin-top: 24px; }
+.login-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.login-top .theme-toggle { padding: 6px 10px; font-size: 13px; }
+
+@media (max-width: 760px) {
+  .layout { display: block; }
+  aside { position: static; height: auto; }
+  .workspace { padding: 0 16px 24px; }
+  .metrics { grid-template-columns: 1fr; }
+  .account { margin-top: 12px; }
+  table { display: block; overflow: auto; }
+}
