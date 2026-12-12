@@ -100,3 +100,6 @@ backups/
 # Logs
 *.log
 logs/
+
+# Private database export
+/docker/mysql-init/01-campus_ai.sql
