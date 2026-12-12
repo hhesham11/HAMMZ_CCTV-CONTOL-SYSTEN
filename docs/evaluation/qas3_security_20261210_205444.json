@@ -1,0 +1,484 @@
+{
+  "requests": [
+    {
+      "who": "no login",
+      "method": "GET",
+      "path": "/users",
+      "status": 401,
+      "denied": true,
+      "actor": "anonymous",
+      "in_audit_log": true
+    },
+    {
+      "who": "no login",
+      "method": "POST",
+      "path": "/users",
+      "status": 401,
+      "denied": true,
+      "actor": "anonymous",
+      "in_audit_log": true
+    },
+    {
+      "who": "no login",
+      "method": "GET",
+      "path": "/alerts",
+      "status": 401,
+      "denied": true,
+      "actor": "anonymous",
+      "in_audit_log": true
+    },
+    {
+      "who": "no login",
+      "method": "PATCH",
+      "path": "/alerts/00000000-0000-0000-0000-00000000dead",
+      "status": 401,
+      "denied": true,
+      "actor": "anonymous",
+      "in_audit_log": true
+    },
+    {
+      "who": "no login",
+      "method": "GET",
+      "path": "/audit/logs",
+      "status": 401,
+      "denied": true,
+      "actor": "anonymous",
+      "in_audit_log": true
+    },
+    {
+      "who": "no login",
+      "method": "GET",
+      "path": "/incidents",
+      "status": 401,
+      "denied": true,
+      "actor": "anonymous",
+      "in_audit_log": true
+    },
+    {
+      "who": "no login",
+      "method": "GET",
+      "path": "/students/recordings",
+      "status": 401,
+      "denied": true,
+      "actor": "anonymous",
+      "in_audit_log": true
+    },
+    {
+      "who": "no login",
+      "method": "GET",
+      "path": "/recordings/incidents/00000000-0000-0000-0000-00000000dead",
+      "status": 401,
+      "denied": true,
+      "actor": "anonymous",
+      "in_audit_log": true
+    },
+    {
+      "who": "no login",
+      "method": "GET",
+      "path": "/students/recordings/00000000-0000-0000-0000-00000000dead",
+      "status": 401,
+      "denied": true,
+      "actor": "anonymous",
+      "in_audit_log": true
+    },
+    {
+      "who": "no login",
+      "method": "POST",
+      "path": "/analyze",
+      "status": 401,
+      "denied": true,
+      "actor": "anonymous",
+      "in_audit_log": true
+    },
+    {
+      "who": "invalid token",
+      "method": "GET",
+      "path": "/users",
+      "status": 401,
+      "denied": true,
+      "actor": "anonymous",
+      "in_audit_log": true
+    },
+    {
+      "who": "invalid token",
+      "method": "POST",
+      "path": "/users",
+      "status": 401,
+      "denied": true,
+      "actor": "anonymous",
+      "in_audit_log": true
+    },
+    {
+      "who": "invalid token",
+      "method": "GET",
+      "path": "/alerts",
+      "status": 401,
+      "denied": true,
+      "actor": "anonymous",
+      "in_audit_log": true
+    },
+    {
+      "who": "invalid token",
+      "method": "PATCH",
+      "path": "/alerts/00000000-0000-0000-0000-00000000dead",
+      "status": 401,
+      "denied": true,
+      "actor": "anonymous",
+      "in_audit_log": true
+    },
+    {
+      "who": "invalid token",
+      "method": "GET",
+      "path": "/audit/logs",
+      "status": 401,
+      "denied": true,
+      "actor": "anonymous",
+      "in_audit_log": true
+    },
+    {
+      "who": "invalid token",
+      "method": "GET",
+      "path": "/incidents",
+      "status": 401,
+      "denied": true,
+      "actor": "anonymous",
+      "in_audit_log": true
+    },
+    {
+      "who": "invalid token",
+      "method": "GET",
+      "path": "/students/recordings",
+      "status": 401,
+      "denied": true,
+      "actor": "anonymous",
+      "in_audit_log": true
+    },
+    {
+      "who": "invalid token",
+      "method": "GET",
+      "path": "/recordings/incidents/00000000-0000-0000-0000-00000000dead",
+      "status": 401,
+      "denied": true,
+      "actor": "anonymous",
+      "in_audit_log": true
+    },
+    {
+      "who": "invalid token",
+      "method": "GET",
+      "path": "/students/recordings/00000000-0000-0000-0000-00000000dead",
+      "status": 401,
+      "denied": true,
+      "actor": "anonymous",
+      "in_audit_log": true
+    },
+    {
+      "who": "invalid token",
+      "method": "POST",
+      "path": "/analyze",
+      "status": 401,
+      "denied": true,
+      "actor": "anonymous",
+      "in_audit_log": true
+    },
+    {
+      "who": "operator",
+      "method": "GET",
+      "path": "/users",
+      "status": 403,
+      "denied": true,
+      "actor": "qas3_operator_f64f1b",
+      "in_audit_log": true
+    },
+    {
+      "who": "operator",
+      "method": "POST",
+      "path": "/users",
+      "status": 403,
+      "denied": true,
+      "actor": "qas3_operator_f64f1b",
+      "in_audit_log": true
+    },
+    {
+      "who": "operator",
+      "method": "PATCH",
+      "path": "/users/qas3-nobody-407bea",
+      "status": 403,
+      "denied": true,
+      "actor": "qas3_operator_f64f1b",
+      "in_audit_log": true
+    },
+    {
+      "who": "operator",
+      "method": "PATCH",
+      "path": "/users/qas3-nobody-407bea/password",
+      "status": 403,
+      "denied": true,
+      "actor": "qas3_operator_f64f1b",
+      "in_audit_log": true
+    },
+    {
+      "who": "operator",
+      "method": "GET",
+      "path": "/alerts",
+      "status": 403,
+      "denied": true,
+      "actor": "qas3_operator_f64f1b",
+      "in_audit_log": true
+    },
+    {
+      "who": "operator",
+      "method": "PATCH",
+      "path": "/alerts/00000000-0000-0000-0000-00000000dead",
+      "status": 403,
+      "denied": true,
+      "actor": "qas3_operator_f64f1b",
+      "in_audit_log": true
+    },
+    {
+      "who": "operator",
+      "method": "GET",
+      "path": "/audit/logs",
+      "status": 403,
+      "denied": true,
+      "actor": "qas3_operator_f64f1b",
+      "in_audit_log": true
+    },
+    {
+      "who": "operator",
+      "method": "GET",
+      "path": "/audit/reviews",
+      "status": 403,
+      "denied": true,
+      "actor": "qas3_operator_f64f1b",
+      "in_audit_log": true
+    },
+    {
+      "who": "operator",
+      "method": "GET",
+      "path": "/incidents",
+      "status": 403,
+      "denied": true,
+      "actor": "qas3_operator_f64f1b",
+      "in_audit_log": true
+    },
+    {
+      "who": "operator",
+      "method": "GET",
+      "path": "/incidents/model-status",
+      "status": 403,
+      "denied": true,
+      "actor": "qas3_operator_f64f1b",
+      "in_audit_log": true
+    },
+    {
+      "who": "operator",
+      "method": "POST",
+      "path": "/analyze",
+      "status": 403,
+      "denied": true,
+      "actor": "qas3_operator_f64f1b",
+      "in_audit_log": true
+    },
+    {
+      "who": "operator",
+      "method": "GET",
+      "path": "/students/recordings",
+      "status": 403,
+      "denied": true,
+      "actor": "qas3_operator_f64f1b",
+      "in_audit_log": true
+    },
+    {
+      "who": "operator",
+      "method": "GET",
+      "path": "/students/recordings/00000000-0000-0000-0000-00000000dead",
+      "status": 403,
+      "denied": true,
+      "actor": "qas3_operator_f64f1b",
+      "in_audit_log": true
+    },
+    {
+      "who": "operator",
+      "method": "GET",
+      "path": "/recordings/incidents/00000000-0000-0000-0000-00000000dead",
+      "status": 403,
+      "denied": true,
+      "actor": "qas3_operator_f64f1b",
+      "in_audit_log": true
+    },
+    {
+      "who": "operator",
+      "method": "GET",
+      "path": "/persons/00000000-0000-0000-0000-00000000dead",
+      "status": 403,
+      "denied": true,
+      "actor": "qas3_operator_f64f1b",
+      "in_audit_log": true
+    },
+    {
+      "who": "auditor",
+      "method": "GET",
+      "path": "/users",
+      "status": 403,
+      "denied": true,
+      "actor": "qas3_auditor_f64f1b",
+      "in_audit_log": true
+    },
+    {
+      "who": "auditor",
+      "method": "POST",
+      "path": "/users",
+      "status": 403,
+      "denied": true,
+      "actor": "qas3_auditor_f64f1b",
+      "in_audit_log": true
+    },
+    {
+      "who": "auditor",
+      "method": "PATCH",
+      "path": "/users/qas3-nobody-407bea",
+      "status": 403,
+      "denied": true,
+      "actor": "qas3_auditor_f64f1b",
+      "in_audit_log": true
+    },
+    {
+      "who": "auditor",
+      "method": "PATCH",
+      "path": "/users/qas3-nobody-407bea/password",
+      "status": 403,
+      "denied": true,
+      "actor": "qas3_auditor_f64f1b",
+      "in_audit_log": true
+    },
+    {
+      "who": "auditor",
+      "method": "PATCH",
+      "path": "/alerts/00000000-0000-0000-0000-00000000dead",
+      "status": 403,
+      "denied": true,
+      "actor": "qas3_auditor_f64f1b",
+      "in_audit_log": true
+    },
+    {
+      "who": "auditor",
+      "method": "GET",
+      "path": "/incidents",
+      "status": 403,
+      "denied": true,
+      "actor": "qas3_auditor_f64f1b",
+      "in_audit_log": true
+    },
+    {
+      "who": "auditor",
+      "method": "GET",
+      "path": "/incidents/model-status",
+      "status": 403,
+      "denied": true,
+      "actor": "qas3_auditor_f64f1b",
+      "in_audit_log": true
+    },
+    {
+      "who": "auditor",
+      "method": "POST",
+      "path": "/analyze",
+      "status": 403,
+      "denied": true,
+      "actor": "qas3_auditor_f64f1b",
+      "in_audit_log": true
+    },
+    {
+      "who": "auditor",
+      "method": "GET",
+      "path": "/students/recordings",
+      "status": 403,
+      "denied": true,
+      "actor": "qas3_auditor_f64f1b",
+      "in_audit_log": true
+    },
+    {
+      "who": "auditor",
+      "method": "GET",
+      "path": "/students/recordings/00000000-0000-0000-0000-00000000dead",
+      "status": 403,
+      "denied": true,
+      "actor": "qas3_auditor_f64f1b",
+      "in_audit_log": true
+    },
+    {
+      "who": "auditor",
+      "method": "GET",
+      "path": "/recordings/incidents/00000000-0000-0000-0000-00000000dead",
+      "status": 403,
+      "denied": true,
+      "actor": "qas3_auditor_f64f1b",
+      "in_audit_log": true
+    },
+    {
+      "who": "auditor",
+      "method": "GET",
+      "path": "/persons/00000000-0000-0000-0000-00000000dead",
+      "status": 403,
+      "denied": true,
+      "actor": "qas3_auditor_f64f1b",
+      "in_audit_log": true
+    },
+    {
+      "who": "auditor",
+      "method": "GET",
+      "path": "/students/roster",
+      "status": 403,
+      "denied": true,
+      "actor": "qas3_auditor_f64f1b",
+      "in_audit_log": true
+    },
+    {
+      "who": "auditor",
+      "method": "GET",
+      "path": "/students/verifications",
+      "status": 403,
+      "denied": true,
+      "actor": "qas3_auditor_f64f1b",
+      "in_audit_log": true
+    },
+    {
+      "who": "auditor",
+      "method": "POST",
+      "path": "/students/recordings",
+      "status": 403,
+      "denied": true,
+      "actor": "qas3_auditor_f64f1b",
+      "in_audit_log": true
+    }
+  ],
+  "downloads": [
+    {
+      "path": "/recordings/incidents/81da5b13-bb06-4bb3-aa3b-d168741a69d0",
+      "status": 200,
+      "in_audit_log": true,
+      "logged_at": "2026-12-10T18:54:40.603714Z"
+    },
+    {
+      "path": "/students/recordings/4ad0347f-7227-4720-b32c-ccb2028d5a4c",
+      "status": 200,
+      "in_audit_log": true,
+      "logged_at": "2026-12-10T18:54:40.888006Z"
+    },
+    {
+      "path": "/students/recordings/58a8eae0-775b-4af2-a56a-39321688c1ce",
+      "status": 200,
+      "in_audit_log": true,
+      "logged_at": "2026-12-10T18:54:41.423984Z"
+    },
+    {
+      "path": "/students/recordings/64b787d0-d523-42f7-9160-c2b4319a029b",
+      "status": 200,
+      "in_audit_log": true,
+      "logged_at": "2026-12-10T18:54:42.230844Z"
+    }
+  ],
+  "denied": 50,
+  "refused_logged": 50,
+  "views_logged": 4,
+  "views": 4
+}

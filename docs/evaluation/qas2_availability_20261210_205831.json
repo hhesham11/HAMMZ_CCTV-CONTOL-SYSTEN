@@ -1,0 +1,61 @@
+{
+  "trials": [
+    {
+      "restored": true,
+      "down_detected_s": 0.09,
+      "mttr_s": 1.67,
+      "restart_count_before": 0,
+      "restart_count_after": 1,
+      "alerts_before": 0,
+      "alerts_after": 0,
+      "data_kept": true,
+      "users_signed_out": true
+    },
+    {
+      "restored": true,
+      "down_detected_s": 0.02,
+      "mttr_s": 1.31,
+      "restart_count_before": 1,
+      "restart_count_after": 2,
+      "alerts_before": 0,
+      "alerts_after": 0,
+      "data_kept": true,
+      "users_signed_out": true
+    },
+    {
+      "restored": true,
+      "down_detected_s": 0.03,
+      "mttr_s": 1.34,
+      "restart_count_before": 2,
+      "restart_count_after": 3,
+      "alerts_before": 0,
+      "alerts_after": 0,
+      "data_kept": true,
+      "users_signed_out": true
+    },
+    {
+      "restored": true,
+      "down_detected_s": 0.02,
+      "mttr_s": 1.33,
+      "restart_count_before": 3,
+      "restart_count_after": 4,
+      "alerts_before": 0,
+      "alerts_after": 0,
+      "data_kept": true,
+      "users_signed_out": true
+    },
+    {
+      "restored": true,
+      "down_detected_s": 0.02,
+      "mttr_s": 1.35,
+      "restart_count_before": 4,
+      "restart_count_after": 5,
+      "alerts_before": 0,
+      "alerts_after": 0,
+      "data_kept": true,
+      "users_signed_out": true
+    }
+  ],
+  "target_s": 30.0,
+  "met": true
+}

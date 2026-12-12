@@ -1,0 +1,38 @@
+{
+  "samples": 300,
+  "accuracy": 0.9666666666666667,
+  "macro_f1": 0.9666607396870555,
+  "per_class": {
+    "normal": {
+      "precision": 0.9545454545454546,
+      "recall": 0.98,
+      "f1": 0.9671052631578947,
+      "support": 150
+    },
+    "violent": {
+      "precision": 0.9794520547945206,
+      "recall": 0.9533333333333334,
+      "f1": 0.9662162162162162,
+      "support": 150
+    }
+  },
+  "confusion_matrix": [
+    [
+      147,
+      3
+    ],
+    [
+      7,
+      143
+    ]
+  ],
+  "confusion_matrix_layout": "rows = actual, columns = predicted",
+  "class_order": [
+    "normal",
+    "violent"
+  ],
+  "precision_violent": 0.9794520547945206,
+  "recall_violent": 0.9533333333333334,
+  "f1_violent": 0.9662162162162162,
+  "split": "test"
+}
